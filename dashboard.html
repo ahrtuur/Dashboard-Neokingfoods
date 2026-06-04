@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoKing Foods - Dashboard TV Global</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
+
+    <link rel="stylesheet" href="./style_dashboard.css">
+</head>
+
+<body>
+
+    <div id="birthday-overlay">
+        <div class="bday-content">
+            <div class="bday-icon">🎂🎉</div>
+            <h1>Feliz Aniversário!!</h1>
+            <h2 id="bday-employee-name">Nome</h2>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-area">
+            <img src="./LogoA4 (1).png" alt="NeoKing Foods Logo"
+                onerror="this.style.display='none'; document.getElementById('alt-logo').style.display='block'">
+            <div id="alt-logo" style="display:none; color: var(--primary-color); font-weight:bold; font-size: 28px;">
+                NEOKING FOODS</div>
+        </div>
+        <div class="header-center">
+            <div class="header-date" id="main-date">--/--</div>
+            <div class="header-title">Painel de Fusos</div>
+        </div>
+        <div style="width: 25vw;"></div>
+    </header>
+
+    <main class="main-content">
+        <div class="countries-grid" id="countries-container"></div>
+    </main>
+
+    <footer>
+        <div class="currencies-wrapper">
+            <div class="ticker-item">
+                <span class="ticker-label">Dólar (USD/BRL)</span>
+                <span class="ticker-value" id="usd-brl">...</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Euro (EUR/BRL)</span>
+                <span class="ticker-value" id="eur-brl">...</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Euro/Dólar (EUR/USD)</span>
+                <span class="ticker-value" id="eur-usd">...</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

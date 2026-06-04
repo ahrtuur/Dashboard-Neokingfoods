@@ -1,0 +1,274 @@
+:root {
+    --primary-color: #007982;
+    --bg-color: #f0f2f5;
+    --card-bg: #1e1e1e;
+    --text-light: #ffffff;
+    --header-h: 13vh;
+    --footer-h: 12vh;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3vw;
+    height: var(--header-h);
+    box-shadow: 0 0.5vh 1.5vh rgba(0, 0, 0, 0.08);
+    z-index: 10;
+}
+
+.logo-area {
+    width: 25vw;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logo-area img {
+    max-width: 100%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.header-center {
+    text-align: center;
+    color: #333;
+}
+
+.header-date {
+    font-size: 6vmin;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary-color);
+}
+
+.header-title {
+    font-size: 2.5vmin;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 0.5vh;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2vh 2vw;
+    height: calc(100vh - var(--header-h) - var(--footer-h));
+    width: 100%;
+}
+
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2vh;
+    height: 100%;
+    width: 100%;
+}
+
+.country-card {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    border-radius: 1.5vh;
+    padding: 1.5vh 1.5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1vh 2vh rgba(0, 0, 0, 0.3);
+    border: 1px solid #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.country-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.6vw;
+    height: 100%;
+    background-color: var(--primary-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.country-name {
+    font-size: 2.2vmin;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.8vw;
+}
+
+.flag-icon {
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    font-size: 2.8vmin;
+    width: 1.33em;
+    line-height: 1em;
+    background-size: cover;
+    background-position: center;
+}
+
+.clock-time {
+    font-size: 5.5vmin;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0.5vh 0;
+    color: #fff;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.clock-day {
+    font-size: 1.6vmin;
+    opacity: 0.7;
+    text-transform: capitalize;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5vw;
+}
+
+.holiday-section {
+    margin-top: 0.5vh;
+    border-top: 1px solid #444;
+    padding-top: 1vh;
+    min-height: 4vh;
+}
+
+.holiday-label {
+    font-size: 1.1vmin;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.5vh;
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.holiday-list {
+    font-size: 1.3vmin;
+    color: #ffd700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3vh;
+}
+
+footer {
+    background-color: #111;
+    color: white;
+    height: var(--footer-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4vw;
+    border-top: 0.5vh solid var(--primary-color);
+    box-shadow: 0 -0.5vh 2vh rgba(0, 0, 0, 0.2);
+}
+
+.currencies-wrapper {
+    display: flex;
+    gap: 8vw;
+    width: 100%;
+    justify-content: center;
+}
+
+.ticker-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ticker-label {
+    font-size: 1.4vmin;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5vh;
+}
+
+.ticker-value {
+    color: #fff;
+    font-size: 3.5vmin;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+.up { color: #00e676; }
+.down { color: #ff1744; }
+
+/* Banner de Aniversário */
+#birthday-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 121, 130, 0.98);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.bday-content h1 {
+    font-size: 8vmin;
+    margin-bottom: 2vh;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.bday-content h2 {
+    font-size: 12vmin;
+    color: #ffd700;
+    animation: pulse 1.5s infinite;
+}
+
+.bday-icon {
+    font-size: 15vmin;
+    margin-bottom: 3vh;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
